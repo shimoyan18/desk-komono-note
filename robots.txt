@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shimoyan18.github.io/desk-komono-note/sitemap.xml
