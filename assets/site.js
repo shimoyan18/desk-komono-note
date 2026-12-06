@@ -1,9 +1,9 @@
-// デスク小物ノート：重ね図と凡例・比較表の連動、目次の現在地、読み進みバー。
+// デスク小物ノート：寸法の図と比較表の連動、目次の現在地、読み進みバー。
 // すべてイベント駆動（常時ループなし）。innerHTML は使わない。
 (() => {
   "use strict";
 
-  // 凡例・比較表の列にふれると、重ね図の同じ番号を強調する
+  // 比較表の列にふれると、寸法の図の同じ型番を強調する
   const setActive = (fig, ref, on) => {
     document.querySelectorAll(`[data-fig="${fig}"][data-ref="${ref}"]`).forEach((el) => el.classList.toggle("is-active", on));
   };
