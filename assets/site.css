@@ -156,14 +156,33 @@ strong { font-weight: 700; }
 .byline { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-4); font-size: var(--fs-0); color: var(--text-muted); }
 .pr-inline { display: inline-flex; align-items: center; gap: var(--space-2); }
 
-/* 記事の上の商品写真（楽天の画像。PR と出所は写真の下） */
-.post-photos { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-3); }
-.post-photos--1 { grid-template-columns: minmax(0, 230px); }
-.post-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.post-photos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.post-photos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.post-photos .item-photo-frame { height: auto; aspect-ratio: 1; }
-.photo-model { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.4; }
+/* 記事の上の「写真で選ぶ一覧」（楽天の画像。PR と出所は写真の下。PC は本文より広い帯、スマホは横長の行） */
+.ql { margin: var(--space-6) 0 0; padding: var(--space-5) var(--space-5) var(--space-6); background: var(--thumb-bg); border-radius: 12px; }
+@media (min-width: 960px) {
+  .ql { width: min(960px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+}
+.ql-head { font-size: var(--fs-0); font-weight: 700; color: var(--text-muted); margin: 0 0 var(--space-4); letter-spacing: .08em; }
+.ql-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.ql--1 .ql-list { grid-template-columns: minmax(0, 280px); }
+.ql--2 .ql-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ql--3 .ql-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ql--4 .ql-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ql-item { background: #fff; border-radius: 10px; padding: var(--space-4) var(--space-4) var(--space-5); display: flex; flex-direction: column; }
+.ql-text { display: contents; }
+.ql-label { order: -1; margin: 0 0 var(--space-3); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--accent); text-align: center; }
+.ql .item-photo { display: flex; }
+.ql .item-photo-frame { height: auto; aspect-ratio: 1; border: 0; background: #fff; }
+.ql .item-photo-cap { justify-content: center; }
+.ql-model { margin: var(--space-3) 0 0; font-weight: 700; font-size: 16px; text-align: center; white-space: nowrap; }
+.ql-maker { margin: 2px 0 var(--space-3); font-size: 13px; color: var(--text-muted); text-align: center; }
+.ql-specs { margin: 0 0 var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.ql-specs div { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--space-2); }
+.ql-specs div + div { margin-top: var(--space-1); }
+.ql-specs dt { color: var(--text-muted); }
+.ql-specs dd { margin: 0; }
+.ql-more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent); text-align: center; }
+.ql-more::after { content: " ↓"; }
+.ql-more--away::after { content: " →"; }
 
 /* 本文 */
 .prose { margin-top: var(--space-8); }
@@ -344,12 +363,25 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--text); white-space: 
   .post-card a { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
   .post-card--lead a { display: flex; }
   .post-card:not(.post-card--lead) .post-desc { display: none; }
-  .post-photos { gap: var(--space-2); }
-  .post-photos--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .post-photos .item-photo-cap { font-size: 10px; gap: var(--space-1); }
+  .ql { padding: var(--space-4) var(--space-3); margin-inline: calc(var(--space-4) * -1); border-radius: 0; }
+  .ql-head { margin-bottom: var(--space-3); }
+  .ql--1 .ql-list, .ql--2 .ql-list, .ql--3 .ql-list, .ql--4 .ql-list { grid-template-columns: 1fr; gap: var(--space-2); }
+  .ql-item { display: grid; grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-3); align-items: start; padding: 10px var(--space-3); }
+  .ql-text { display: block; min-width: 0; }
+  .ql .item-photo { gap: var(--space-1); }
+  .ql .item-photo-cap { display: block; font-size: 10px; line-height: 1.5; letter-spacing: 0; word-break: auto-phrase; }
+  .ql .item-photo-cap .buy-pr { margin-right: 3px; }
+  .ql .item-photo-frame { padding: var(--space-1); }
+  .ql-label, .ql-model, .ql-maker, .ql-more { text-align: left; }
+  .ql-label { margin: 0 0 2px; font-size: 12px; letter-spacing: .02em; line-height: 1.5; }
+  .ql-model { margin: 0; font-size: 15px; line-height: 1.4; }
+  .ql-maker { margin: 0; font-size: 12px; line-height: 1.5; }
+  .ql-specs { margin: var(--space-1) 0 2px; padding-top: 0; border-top: 0; font-size: 12px; line-height: 1.5; }
+  .ql-specs div { grid-template-columns: auto 1fr; }
+  .ql-specs div + div { display: none; }
+  .ql-more { display: inline-block; font-size: 12px; }
   .site-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: var(--space-5); padding-bottom: 2px; scrollbar-width: none; }
   .site-nav a { white-space: nowrap; }
-  .post-photos--1 { grid-template-columns: minmax(0, 170px); }
   .picks { padding: var(--space-4); margin-inline: calc(var(--space-2) * -1); }
   .method li { grid-template-columns: 1fr; gap: 0; }
   .prose h2 { margin-top: var(--space-12); }
@@ -365,7 +397,7 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--text); white-space: 
 
 /* 見出しは文節で折り返し、最後の1字だけが次の行に落ちないようにする。型番はハイフンで折らない */
 h1, h2, h3, .post-title, .pick-if { word-break: auto-phrase; text-wrap: balance; }
-.model, .pick-model, .key-model, .col-model, .photo-model { white-space: nowrap; }
+.model, .pick-model, .key-model, .col-model { white-space: nowrap; }
 
 /* 見出しは読点のあとで折り返す */
 .phrase { display: inline-block; }
