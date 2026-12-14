@@ -257,6 +257,12 @@ strong { font-weight: 700; }
 .fm-inner { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .fm-dim line { stroke: var(--text); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .fm-dim text { fill: var(--text); font-weight: 700; }
+.fr-plot { margin-top: var(--space-4); background: #fff; border-radius: var(--radius-md); padding: var(--space-3); }
+.fr-grid { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.fr-tick { fill: var(--text-muted); }
+.fr-model { fill: var(--text); font-weight: 700; }
+.fr-val { font-weight: 500; }
+.fr .fig-item.is-active .fm-item { stroke: var(--accent); stroke-width: 2.5; }
 .fm-cap { margin-top: var(--space-3); font-size: var(--fs-0); color: var(--text-muted); line-height: 1.8; }
 .fm-cap strong { color: var(--text); }
 
