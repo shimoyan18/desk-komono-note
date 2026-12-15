@@ -263,6 +263,9 @@ strong { font-weight: 700; }
 .fr-model { fill: var(--text); font-weight: 700; }
 .fr-val { font-weight: 500; }
 .fr .fig-item.is-active .fm-item { stroke: var(--accent); stroke-width: 2.5; }
+.fs .fm-ref { fill: rgba(44, 106, 78, 0.05); }
+.fs-edge { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.fs .fig-item.is-active .fm-ref { stroke-width: 2.5; }
 .fm-cap { margin-top: var(--space-3); font-size: var(--fs-0); color: var(--text-muted); line-height: 1.8; }
 .fm-cap strong { color: var(--text); }
 
