@@ -285,6 +285,8 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--text); white-space: 
 .compare tbody td { font-variant-numeric: tabular-nums; }
 .row-buy td, .row-buy th { padding-block: var(--space-4); border-bottom: 0; }
 .row-best td { font-weight: 700; color: var(--accent); }
+.row-source td { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.row-source .item-source-more { margin: var(--space-2) 0 0; }
 .row-photo td { vertical-align: bottom; }
 .table-note { margin-top: var(--space-2); font-size: 13px; color: var(--text-muted); }
 
@@ -315,6 +317,7 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--text); white-space: 
 .item-specs dt { color: var(--text-muted); }
 .item-specs dd { margin: 0; font-variant-numeric: tabular-nums; }
 .item-source { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.item-source-more { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.7; }
 .item-buy { margin-top: auto; }
 
 /* 商品写真（楽天の画像）：切り取らない・上に何も重ねない。PR と出所は写真の下 */
